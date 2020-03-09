@@ -1,6 +1,6 @@
 The Web UI of PrimerServer2 is based on [Flask](http://flask.pocoo.org/). Therefore it is a little more complex than the legacy PrimerServer.
 
-# For test (Please do it first)
+# Test (Please do it first)
 ## Install
 ```
 $ git clone https://github.com/billzt/PrimerServer2.git
@@ -50,3 +50,6 @@ If you see the following information like this:
  * Debugger PIN: XXX-XXX-XXX
 ```
 Then you can open your browser, and visit: http://your.IP.address:5000 .Good luck!
+
+# Product
+We recommend you to read https://flask.palletsprojects.com/en/1.1.x/deploying/#deployment to know something about how to deploy the flask app to web servers such as Apache.
