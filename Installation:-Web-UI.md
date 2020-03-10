@@ -1,4 +1,4 @@
-The Web UI of PrimerServer2 is based on [Flask](http://flask.pocoo.org/). Therefore it is a little more complex than the legacy PrimerServer.
+The Web UI of PrimerServer2 is based on [Flask](http://flask.pocoo.org/). Therefore it is a little more complex (but is much more stable and flexible  :+1:) than the legacy PrimerServer.
 
 # Test (Please do it first)
 ## Install
