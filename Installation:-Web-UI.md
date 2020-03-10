@@ -119,3 +119,6 @@ Then you can open your browser, and visit: http://your.IP.address/primerserver2 
 
 ## Update
 When you update `primerserver2` using `pip3`, please reload apache server again.
+
+## Configuration
+The product version also uses `~/.primerserver.json` as the configuration file. If you decide to use another account to run the product version, either make a symlink or make the file accessible to the new account.
