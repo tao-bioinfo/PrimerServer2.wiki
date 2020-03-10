@@ -19,13 +19,37 @@ $ primertool check -h
 ```
 In this mode, `primertool` accepts a set of user defined primer sequences (called `query`) and check their specificity against certain databases  (called `templates`).
 
-# Input (REQUIRED):
+# Input (Required, important):
 ```
   query                 query file. (STDIN is acceptable)
   templates             template file in FASTA format. Allowing multiple files
                         (separated by comma), where the first one is used to
                         design primers and/or order the primer specificity
 ```
+## `query file`
+The `query file` is always in TSV format, but the contents are slightly different between design and check mode.
+### Full and design mode
+Here is an example:
+```
+seq1 200 10
+seq1 400 10
+```
+It means that two sites (one site per line) are needed to design primers. The first site is in `seq1` and starts in position `200` and the region length is `10` (means `seq1:200-209`). The second site is in `seq2` and starts in position `400` and the region length is `10` (means `seq2:400-409`).
+
+If you want to make the secode amplicon length longer than the first one, you can write like this:
+```
+seq1 200 10 100 150
+seq1 400 10 200 250
+```
+It means that the first site should has PCR amplicons in length 100-150bp, and the second PCR amplicons in length 200-250bp.
+
+### Check mode
+Here is an example
+```
+P1 CTTCTGCAATGCCAAGTCCAG   GTGGTGAAGGGTCGGTTGAA
+P2 ACCAAACCCCAGAGTCAATTAA  TCTATCTATTGCACTGCCTGTTG
+```
+It means that two primer pairs are needed to check.
 
 # Overall Setttings
 ```
