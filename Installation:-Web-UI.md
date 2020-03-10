@@ -15,7 +15,7 @@ In this step, we need to configure a database directory to place our template fi
 ```
 $ primerserver-config
 ```
-After running the command, the configure file in JSON format `~/.primerserver.json` is generated. Edit this file to specify a template directory:
+After running the command, the configure file in JSON format `~/.primerserver.json` is generated. Edit the `"templates_directory"` value in this file to specify a template directory:
 ```json
 {
     "cpu": 2,
@@ -50,6 +50,18 @@ If you see the following information like this:
  * Debugger PIN: XXX-XXX-XXX
 ```
 Then you can open your browser, and visit: http://your.IP.address:5000 .Good luck!
+
+# Add your own configurations
+All configurations can be edited in the configure file in JSON format `~/.primerserver.json`.
+* cpu: define how many CPUs to use.
+* templates_directory: the directory to store template sequences (in FASTA format) and BLAST databases
+* templates: Each database(species)
+  * example.fa: file name (in FASTA format)
+  * IDs: Give two examples of sequence IDs in the FASTA file. This information would be shown as place-holder in web UI.
+  * description: Some description text of the FASTA file. This information would be shown as menu names, so don't be too long.
+  * group: If you have many many databases (animals, plants, fungi, bacteria, etc, ..) to put in, you can add a group name to each database. If you don't want groups, just write any words here.
+
+All FASTA files placed in the `templates_directory` should be index and `samtools` and `makeblastdb`
 
 # Deploy to Production
 We recommend you to read https://flask.palletsprojects.com/en/1.1.x/deploying/#deployment to know something about how to deploy the flask app to web servers such as Apache.
