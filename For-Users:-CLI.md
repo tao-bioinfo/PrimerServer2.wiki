@@ -70,6 +70,7 @@ In this mode, `primertool` accepts a set of user defined primer sequences (calle
 ```
 
 ## Full mode and Check mode
+```
   -3, --use-3-end       If turned on, primer pairs having at least one
                         mismatch at the 3 end position with templates would
                         not be considered to produce off-target amplicon, even
