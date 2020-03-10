@@ -69,6 +69,11 @@ In this mode, `primertool` accepts a set of user defined primer sequences (calle
                         junctions (default: False)
 ```
 
+As to the details of the `--type` option, please refer to the [legacy PrimerServer wiki](https://github.com/billzt/PrimerServer/wiki/For-Users:-Web-Interface#region-type-exclamation). Generally speaking:
+* SEQUENCE_TARGET: the default value, used in target sequencing (SSR, SNPs, and so on)
+* SEQUENCE_INCLUDED_REGION: used in qPCR quantification
+* FORCE_END: used in SNP genotyping.
+
 ## Full mode and Check mode
 ```
   -3, --use-3-end       If turned on, primer pairs having at least one
