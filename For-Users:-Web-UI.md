@@ -41,11 +41,42 @@ Input formats are described in the [CLI](https://github.com/billzt/PrimerServer2
 Carefully setting your product size range. They would be applied to all of the sites. If you want to give different size ranges to different sites, it is better to set them in the Input Sites.
 
 ### No. Primers To Detect
-Increase this if you want to find as many as possible (with longer running time), otherwise the default value is OK.
+**Increase this if you want to find as many primers as possible** (with longer running time), otherwise the default value is OK.
 
+## Parameter: Check Specificity
+### Checking Amplicon Size (bp)
+Default: 50bp~2000bp, meaning only amplicons within this range would be reported. **Adjust this according to your experiment**.
+
+### Min. Tm Difference
+Default: 20°C lower. It means off-target binding primers within this range would be reported. For example, if the Tm value for a primer is 60°C, when it binds to other off-target regions, there would be lower Tm values due to mismatches and PrimerServer would report off-target bindings within Tm ranges 40°C~60°C. If no off-target bindings bindings were found in this range, this primer will be regarded as specific. **Decrease this if you want to find as many primers as possible**
+
+### Filter with 3' End Validation
+Default: Off. If turned on, primer pairs having at least one mismatch at the 3 end position with templates would not be considered to produce off-target amplicon, even if their melting temperatures are high. **Turn on this if you want to find as many primers as possible**
+
+## Run
+A progress window indicating the BLAST process (the main time-consuming process) would be shown when running the app. Users can click button to stop the process if they feel it too long to finish. 
+![](https://github.com/billzt/wiki/blob/main/primerserver2/img/progress.jpg)
+
+## Result
+### View Results
+Each site is listed in a collapsible panel. By default, the first panel is expanded and the others are collapsed. Users can expand the panel to see the obtained primers for each site. If a site contains unique primers, a tick is marked in the panel title. 
+![](https://github.com/billzt/wiki/blob/main/primerserver2/img/result_site.jpg)
+
+
+When expanding each site, it includes two parts: an interactive graph indicating positions of the target region and its primers; and a list showing all the primers. Primers are sorted and ranked by the number of their possible PCR amplicons and then by the penalty score from Primer3. 
+![](https://github.com/billzt/wiki/blob/main/primerserver2/img/result_primer_svg.jpg)
+![](https://github.com/billzt/wiki/blob/main/primerserver2/img/result_primer_list.jpg)
+
+### Download Results
+There are two download options: Table (TSV) and JSON. Contents are described in the [CLI wiki](https://github.com/billzt/PrimerServer2/wiki/For-Users:-CLI#output).
+(1) 
+![](https://github.com/billzt/wiki/blob/main/primerserver2/img/result_download.jpg)
+
+# Visualize Again
+You can turn to the Visualize Tab, and upload the JSON file (either from previous web running or from CLI running)
 
 # Design Only
 
 # Check Only
 
-# Visualize
+
