@@ -143,6 +143,15 @@ As to the details of the `--type` option, please refer to the [legacy PrimerServ
                         primertool-isoforms (default: False)
 ```
 
+# Output
+## TSV format
+Can be pasted into Office software like Excel to view details. Each primer is listed in a line. 
+
+Please be noted that **you can't view primer's position in templates unless it is marked as specific**, since there's no such space to write multiple positions in a single line.
+
+## JSON format
+Contain all information. Can be used to visualize in website or extract information for downstream analysis.
+
 # Suggestions
 ## I want as strict as possible
 Increase `--checking-size-max`
