@@ -11,25 +11,45 @@ In this mode, `primertool` accepts target regions or target sequences (called `q
 ```
 $ primertool design -h
 ```
-In this mode, `primertool` just designs primers and doesn't conduct specificity check. This is usually used in NGS target sequencing panels where primer specificity is not so necessary as in legacy PCR.
+In this mode, `primertool` just designs primers and doesn't conduct specificity check. This is usually used in **NGS target sequencing** panels where primer specificity is not so necessary as in legacy PCR.
 
 ## Checking mode
 ```
 $ primertool check -h
 ```
-In this mode, `primertool` accepts a set of user defined primer sequences (called `query`) and check their specificity against certain databases  (called `templates`).
+In this mode, `primertool` accepts a set of user defined primer sequences (called `query`) and check their specificity against certain databases  (called `templates`). This is usually used if users **already have some primer sequences** from literatures or colleagues.
 
 # Input (Required, important):
+
+## Two Mandatory Parameters
 ```
   query                 query file. (STDIN is acceptable)
   templates             template file in FASTA format. Allowing multiple files
                         (separated by comma), where the first one is used to
                         design primers and/or order the primer specificity
 ```
-## `query file`
-The `query file` is always in TSV format, but the contents are slightly different between design and check mode.
-### Full and design mode
-Here is an example:
+### query file formats
+
+(1) Full mode or design mode
+There are two choices:
+
+A): If you have parts of template sequences, you can directly input in FASTA format:
+```
+>site1
+TGTGATATTAAGTAAAGGAACATTAAACAATCTCGACACCAGATTGAATATCGATACAGA
+TACCCCAACTGCCGCCAATTCAACCGACCCTTCACCACAAAAAAACTAATATTTATCAGC
+CAATA[GTTACCTGTGTG]ATTAATAGATAAAGCTACAAAAGCAAGCTTGGTATGATAGT
+TAATAATAAAAAAAGAAAAAACAAGTATCCAAATGGCCAACAAAGGCTGTATCAACAAGT
+>site2
+ACCAGATTGAATATCGATACAGATACCCCAACTGCCGCCAATTCAACCGACCCTTCACCA
+CAAAAAAACTAATATTTATCA[GC]CAATAGTTACCTGTGTGATTAATAGATAAAGCTAC
+AAGCAAGCTTGGTATGATAGTATTAATAATAAAAAAAGAAAAACAAGTATCCAAATGGCC
+```
+Note there is a pair of square brackets indicating target in each sequences. It means primers should be put around the target. This is the default mode.
+
+If you don't provide square brackets, primers would be searched in any region within each sequences. In this case you should set option `--type` to `SEQUENCE_INCLUDED_REGION`.
+
+B): If you have genomic coordinates for each sites, you can input coordinates like:
 ```
 seq1 200 10
 seq1 400 10
@@ -43,7 +63,7 @@ seq1 400 10 200 250
 ```
 It means that the first site should has PCR amplicons in length 100-150bp, and the second PCR amplicons in length 200-250bp.
 
-### Check mode
+(2) Check mode
 Here is an example
 ```
 P1 CTTCTGCAATGCCAAGTCCAG   GTGGTGAAGGGTCGGTTGAA
@@ -122,3 +142,18 @@ As to the details of the `--type` option, please refer to the [legacy PrimerServ
                         JSON format should be prepared by the command-line
                         primertool-isoforms (default: False)
 ```
+
+# Suggestions
+## I want as strict as possible
+Increase `--checking-size-max`
+
+Increase `--Tm-diff`
+
+## I want as many primers as possible while accepting some false positives.
+Decrease `--checking-size-max`
+
+Decrease `--Tm-diff`
+
+Turn on `--use-3-end`
+
+
