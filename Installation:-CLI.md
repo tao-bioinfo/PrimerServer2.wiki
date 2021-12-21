@@ -4,6 +4,9 @@
 * [NCBI BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi) (>=2.2.18)
 
 ## Install
+
+Install it in a new python environment such as `python3 -m venv` or a new Conda environment is preferred.
+
 ### Via PIP (release only)
 ```
 $ pip3 install primerserver2
