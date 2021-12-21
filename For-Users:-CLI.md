@@ -165,4 +165,6 @@ Decrease `--Tm-diff`
 
 Turn on `--use-3-end`
 
+Increase `--primer-num-return`
+
 
