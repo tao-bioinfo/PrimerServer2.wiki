@@ -54,7 +54,7 @@ B): If you have genomic coordinates for each sites, you can input coordinates li
 seq1 200 10
 seq1 400 10
 ```
-It means that two sites (one site per line) are needed to design primers. The first site is in `seq1` and starts in position `200` and the region length is `10` (means `seq1:200-209`). The second site is in `seq2` and starts in position `400` and the region length is `10` (means `seq2:400-409`).
+It means that two sites (one site per line) are needed to design primers. The first site is in `seq1` and starts in position `200` and the region length is `10` (means `seq1:200-209`). The second site is in `seq1` and starts in position `400` and the region length is `10` (means `seq1:400-409`).
 
 If you want to make the secode amplicon length longer than the first one, you can write like this:
 ```
